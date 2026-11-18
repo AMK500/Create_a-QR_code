@@ -2,7 +2,8 @@
  * QR Code Studio - Main Application Logic
  * Supports real-time rendering, full bilingual (AR / EN) switching,
  * dark / light theme, custom colors, background transparency,
- * shapes, logo upload, and multi-format download (PNG, SVG, PDF, WEBP).
+ * outer frame & background border styling, shapes, logo upload,
+ * and multi-format download (PNG, SVG, PDF, WEBP).
  */
 
 (function () {
@@ -51,7 +52,7 @@
             label_phone: 'رقم الهاتف للاتصال المباشر',
             placeholder_phone: '+20 10 1234 5678',
 
-            // Sections
+            // Colors
             sec_colors: 'الألوان والشفافية',
             label_fg_color: 'لون رمز QR',
             desc_fg_color: 'اللون الرئيسي للرمز ونقاطه',
@@ -61,6 +62,21 @@
             label_bg_color: 'لون الخلفية',
             desc_bg_color: 'لون المساحة المحيطة وخلفية الرمز',
 
+            // Frame & Background Border (NEW)
+            sec_frame: 'إطار وخلفية الرمز',
+            label_frame_style: 'نمط الإطار المحيط',
+            frame_card: 'كارت أنيق',
+            frame_outline: 'خط خارجي',
+            frame_badge: 'شارة (Scan Me)',
+            frame_none: 'بدون إطار إضافي',
+            label_frame_padding: 'سماكة إطار الخلفية حول الرمز',
+            label_frame_border: 'سماكة خط الإطار الخارجي',
+            label_frame_radius: 'انحناء زوايا الإطار (Border Radius)',
+            label_frame_color: 'لون خط الإطار',
+            desc_frame_color: 'لون الخط الفاصل المحيط بإطار الخلفية',
+            label_badge_text: 'نص شارة الإطار',
+
+            // Shapes & Style
             sec_style: 'الأشكال والأنماط',
             label_dots_style: 'شكل نقاط الرمز الداخلية',
             shape_square: 'مربعات',
@@ -73,11 +89,13 @@
             shape_circle: 'دائري',
             label_corners_dot_style: 'شكل نقطة مركز الزوايا',
 
+            // Logo
             sec_logo: 'إضافة شعار بالمنتصف',
             upload_logo_text: 'اسحب وأفلت شعارك هنا أو اضغط للاختيار',
             upload_logo_hint: 'يدعم صيغ PNG, SVG, JPG (يفضل خلفية شفافة)',
             btn_remove_logo: 'إزالة الشعار',
 
+            // Dimensions & Quality
             sec_dimensions: 'الدقة وتصحيح الأخطاء',
             label_size: 'دقة الصورة عند التحميل',
             label_margin: 'الهامش المحيط (Padding)',
@@ -88,20 +106,20 @@
             preview_badge: 'معاينة حية ومباشرة',
             btn_reset: 'إعادة ضبط',
             meta_type: 'النوع:',
-            meta_status: 'الشفافية:',
+            meta_status: 'الخلفية:',
             meta_transparent: 'شفافة',
             meta_opaque: 'معتم',
             export_title: 'تحميل الرمز بصيغ متعددة:',
-            format_png_sub: 'صورة قياسية عالية الدقة',
-            format_svg_sub: 'فيكتور غير محدود الدقة',
-            format_pdf_sub: 'مستند جاهز للطباعة',
-            format_webp_sub: 'حجم فائق الصغر للويب',
+            format_png_sub: 'دقة فائقة للصور',
+            format_svg_sub: 'فيكتور غير محدود',
+            format_pdf_sub: 'مستند للطباعة',
+            format_webp_sub: 'حجم فائق الصغر',
             btn_copy_clipboard: 'نسخ صورة الرمز إلى الحافظة',
             footer_created: 'تم التطوير بكل شغف',
 
             // Toasts
-            toast_copied: 'تم نسخ صورة الرمز إلى الحافظة بنجاح!',
-            toast_downloading: 'جاري تحميل الملف بصيغة {ext}...',
+            toast_copied: 'تم نسخ صورة الرمز المؤطر إلى الحافظة بنجاح!',
+            toast_downloading: 'جاري تحضير ملف {ext}...',
             toast_download_done: 'تم تحميل ملف {ext} بنجاح!',
             toast_reset_done: 'تمت استعادة الإعدادات الافتراضية',
             toast_empty_input: 'يرجى إدخال رابط أو نص لإنشاء الرمز',
@@ -112,7 +130,7 @@
             badge_pro: 'PRO',
             lang_label: 'العربية',
             hero_title: 'Convert Any Link Into A <span class="gradient-text">Pro QR Code</span>',
-            hero_subtitle: 'Customize colors, transparency, dot styles, frame shapes, center logo, and export in ultra-high resolution across multiple formats.',
+            hero_subtitle: 'Customize colors, background transparency, outer frame borders, dot styles, center logo, and export in ultra-high resolution across multiple formats.',
             
             // Tabs
             tab_url: 'URL Link',
@@ -146,7 +164,7 @@
             label_phone: 'Phone Number for Direct Calling',
             placeholder_phone: '+1 202 555 0123',
 
-            // Sections
+            // Colors
             sec_colors: 'Colors & Transparency',
             label_fg_color: 'QR Code Color',
             desc_fg_color: 'Primary foreground color of patterns',
@@ -156,6 +174,21 @@
             label_bg_color: 'Background Color',
             desc_bg_color: 'Color behind and surrounding the code',
 
+            // Frame & Background Border (NEW)
+            sec_frame: 'Frame & Background Border',
+            label_frame_style: 'Surrounding Frame Style',
+            frame_card: 'Rounded Card',
+            frame_outline: 'Border Outline',
+            frame_badge: 'Scan Me Badge',
+            frame_none: 'No Extra Frame',
+            label_frame_padding: 'Background Frame Padding',
+            label_frame_border: 'Outer Border Width',
+            label_frame_radius: 'Frame Corner Radius',
+            label_frame_color: 'Frame Border Color',
+            desc_frame_color: 'Color of the dividing outline around the frame',
+            label_badge_text: 'Badge Label Text',
+
+            // Shapes & Style
             sec_style: 'Shapes & Patterns',
             label_dots_style: 'Body Dots Pattern',
             shape_square: 'Squares',
@@ -168,11 +201,13 @@
             shape_circle: 'Circle',
             label_corners_dot_style: 'Corner Center Dots Style',
 
+            // Logo
             sec_logo: 'Add Center Logo',
             upload_logo_text: 'Drag & drop your logo here or click to browse',
             upload_logo_hint: 'Supports PNG, SVG, JPG (Transparent PNG recommended)',
             btn_remove_logo: 'Remove Logo',
 
+            // Dimensions & Quality
             sec_dimensions: 'Resolution & Quality',
             label_size: 'Download Output Resolution',
             label_margin: 'Quiet Zone Margin (Padding)',
@@ -187,15 +222,15 @@
             meta_transparent: 'Transparent',
             meta_opaque: 'Opaque',
             export_title: 'Export in Multiple Formats:',
-            format_png_sub: 'Standard High-Resolution Image',
-            format_svg_sub: 'Infinitely Scalable Vector',
-            format_pdf_sub: 'Ready-to-Print Document',
-            format_webp_sub: 'Ultra Lightweight for Web',
+            format_png_sub: 'High-Res Raster',
+            format_svg_sub: 'Scalable Vector',
+            format_pdf_sub: 'Print Document',
+            format_webp_sub: 'Web Optimized',
             btn_copy_clipboard: 'Copy QR Image to Clipboard',
             footer_created: 'Crafted with passion',
 
             // Toasts
-            toast_copied: 'QR image copied to clipboard successfully!',
+            toast_copied: 'Framed QR image copied to clipboard successfully!',
             toast_downloading: 'Preparing {ext} download...',
             toast_download_done: '{ext} file downloaded successfully!',
             toast_reset_done: 'Settings restored to defaults',
@@ -215,13 +250,23 @@
         fgColor: '#0f172a',
         bgColor: '#ffffff',
         isTransparent: false,
+
+        // Frame properties
+        frameStyle: 'card', // card, outline, badge, none
+        framePadding: 20,
+        frameBorderWidth: 2,
+        frameBorderRadius: 16,
+        frameColor: '#cbd5e1',
+        badgeText: 'SCAN ME',
+
+        // Shapes & Logo
         dotsStyle: 'square',
         cornersSquareStyle: 'square',
         cornersDotStyle: 'square',
         logoDataUrl: null,
         logoName: '',
         size: 1000,
-        margin: 15,
+        margin: 10,
         ecc: 'Q'
     };
 
@@ -263,6 +308,24 @@
         bgColorRow: document.getElementById('bgColorRow'),
         bgTransparentToggle: document.getElementById('bgTransparentToggle'),
         paletteSwatches: document.querySelectorAll('.swatch'),
+
+        // Frame & Border Controls (NEW)
+        frameStyleGroup: document.getElementById('frameStyleGroup'),
+        framePaddingSlider: document.getElementById('framePaddingSlider'),
+        framePaddingVal: document.getElementById('framePaddingVal'),
+        frameBorderSlider: document.getElementById('frameBorderSlider'),
+        frameBorderVal: document.getElementById('frameBorderVal'),
+        frameRadiusSlider: document.getElementById('frameRadiusSlider'),
+        frameRadiusVal: document.getElementById('frameRadiusVal'),
+        frameColor: document.getElementById('frameColor'),
+        frameColorHex: document.getElementById('frameColorHex'),
+        badgeTextGroup: document.getElementById('badgeTextGroup'),
+        frameBadgeText: document.getElementById('frameBadgeText'),
+
+        // Frame Elements in Preview
+        qrFrameOuter: document.getElementById('qrFrameOuter'),
+        qrBadgeTop: document.getElementById('qrBadgeTop'),
+        qrBadgeBottom: document.getElementById('qrBadgeBottom'),
 
         // Shapes
         dotsStyleGroup: document.getElementById('dotsStyleGroup'),
@@ -458,6 +521,52 @@
     }
 
     // -------------------------------------------------------------
+    // Apply Live Outer Frame Styling
+    // -------------------------------------------------------------
+    function applyFrameStyling() {
+        const outer = elements.qrFrameOuter;
+        if (!outer) return;
+
+        // Effective background color for frame
+        const effectiveBgColor = state.isTransparent ? 'transparent' : state.bgColor;
+        outer.style.backgroundColor = effectiveBgColor;
+
+        if (state.isTransparent) {
+            outer.classList.add('frame-transparent');
+        } else {
+            outer.classList.remove('frame-transparent');
+        }
+
+        // Apply Padding
+        const paddingVal = (state.frameStyle === 'none') ? '0px' : `${state.framePadding}px`;
+        outer.style.padding = paddingVal;
+
+        // Apply Border
+        if (state.frameStyle === 'none') {
+            outer.style.border = 'none';
+            outer.style.borderRadius = '0px';
+            outer.style.boxShadow = 'none';
+        } else if (state.frameStyle === 'outline') {
+            outer.style.border = `${state.frameBorderWidth}px solid ${state.frameColor}`;
+            outer.style.borderRadius = `${state.frameBorderRadius}px`;
+            outer.style.boxShadow = 'none';
+        } else {
+            // Card or Badge
+            outer.style.border = `${state.frameBorderWidth}px solid ${state.frameColor}`;
+            outer.style.borderRadius = `${state.frameBorderRadius}px`;
+            outer.style.boxShadow = '0 12px 35px -8px rgba(0, 0, 0, 0.35)';
+        }
+
+        // Badge Text Visibility
+        const isBadge = state.frameStyle === 'badge';
+        elements.badgeTextGroup.classList.toggle('hidden', !isBadge);
+        elements.qrBadgeBottom.classList.toggle('hidden', !isBadge);
+        elements.qrBadgeBottom.textContent = state.badgeText || 'SCAN ME';
+        elements.qrBadgeBottom.style.background = state.fgColor;
+        elements.qrBadgeBottom.style.color = state.isTransparent ? '#ffffff' : state.bgColor;
+    }
+
+    // -------------------------------------------------------------
     // QR Code Engine Initializer & Updater
     // -------------------------------------------------------------
     function buildQROptions(customWidth = null, customHeight = null) {
@@ -467,8 +576,8 @@
         const effectiveBgColor = state.isTransparent ? 'rgba(0, 0, 0, 0)' : state.bgColor;
 
         return {
-            width: customWidth || 280,
-            height: customHeight || 280,
+            width: customWidth || 240,
+            height: customHeight || 240,
             type: 'canvas',
             data: payload,
             image: state.logoDataUrl || undefined,
@@ -503,7 +612,9 @@
     }
 
     function renderQRCode() {
-        const options = buildQROptions(280, 280);
+        applyFrameStyling();
+
+        const options = buildQROptions(240, 240);
 
         if (typeof QRCodeStyling === 'undefined') {
             console.warn('QRCodeStyling library not loaded yet, retrying...');
@@ -526,7 +637,106 @@
         clearTimeout(renderDebounceTimer);
         renderDebounceTimer = setTimeout(() => {
             renderQRCode();
-        }, 80);
+        }, 60);
+    }
+
+    // -------------------------------------------------------------
+    // High-Resolution Framed Canvas Builder for Export
+    // -------------------------------------------------------------
+    async function createFramedExportCanvas(baseQrSize = 1000) {
+        const options = buildQROptions(baseQrSize, baseQrSize);
+        const tempQr = new QRCodeStyling(options);
+        const rawBlob = await tempQr.getRawData('png');
+        
+        const qrImage = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = URL.createObjectURL(rawBlob);
+        });
+
+        // Scale frame padding and borders proportionately
+        const scaleFactor = baseQrSize / 240;
+        const pad = (state.frameStyle === 'none') ? 0 : Math.round(state.framePadding * scaleFactor);
+        const borderW = (state.frameStyle === 'none') ? 0 : Math.round(state.frameBorderWidth * scaleFactor);
+        const radius = (state.frameStyle === 'none') ? 0 : Math.round(state.frameBorderRadius * scaleFactor);
+        
+        // Extra height for Badge if active
+        const hasBadge = (state.frameStyle === 'badge');
+        const badgeHeight = hasBadge ? Math.round(50 * scaleFactor) : 0;
+        const badgeGap = hasBadge ? Math.round(15 * scaleFactor) : 0;
+
+        const totalWidth = baseQrSize + (pad * 2);
+        const totalHeight = baseQrSize + (pad * 2) + (hasBadge ? (badgeHeight + badgeGap) : 0);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = totalWidth;
+        canvas.height = totalHeight;
+        const ctx = canvas.getContext('2d');
+
+        // Helper to draw rounded rectangle
+        function roundRect(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        // Draw Frame Background
+        if (!state.isTransparent) {
+            ctx.fillStyle = state.bgColor;
+            if (radius > 0) {
+                roundRect(borderW / 2, borderW / 2, totalWidth - borderW, totalHeight - borderW, radius);
+                ctx.fill();
+            } else {
+                ctx.fillRect(0, 0, totalWidth, totalHeight);
+            }
+        }
+
+        // Draw Frame Border
+        if (borderW > 0 && state.frameStyle !== 'none') {
+            ctx.strokeStyle = state.frameColor;
+            ctx.lineWidth = borderW;
+            if (radius > 0) {
+                roundRect(borderW / 2, borderW / 2, totalWidth - borderW, totalHeight - borderW, radius);
+                ctx.stroke();
+            } else {
+                ctx.strokeRect(borderW / 2, borderW / 2, totalWidth - borderW, totalHeight - borderW);
+            }
+        }
+
+        // Draw QR Code
+        const qrX = pad;
+        const qrY = pad;
+        ctx.drawImage(qrImage, qrX, qrY, baseQrSize, baseQrSize);
+
+        // Draw Badge Label ("SCAN ME") if active
+        if (hasBadge) {
+            const bY = pad + baseQrSize + badgeGap;
+            const bW = Math.round(totalWidth * 0.55);
+            const bH = badgeHeight;
+            const bX = (totalWidth - bW) / 2;
+            const bRadius = bH / 2;
+
+            ctx.fillStyle = state.fgColor;
+            roundRect(bX, bY, bW, bH, bRadius);
+            ctx.fill();
+
+            ctx.fillStyle = state.isTransparent ? '#ffffff' : state.bgColor;
+            ctx.font = `bold ${Math.round(20 * scaleFactor)}px ${state.lang === 'ar' ? 'Cairo' : 'Plus Jakarta Sans'}, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(state.badgeText || 'SCAN ME', totalWidth / 2, bY + (bH / 2));
+        }
+
+        return canvas;
     }
 
     // -------------------------------------------------------------
@@ -537,12 +747,11 @@
         showToast(t.toast_downloading.replace('{ext}', extension.toUpperCase()), 'success');
 
         const exportSize = Number(state.size);
-        const exportOptions = buildQROptions(exportSize, exportSize);
 
         try {
             if (extension === 'svg') {
                 const svgExporter = new QRCodeStyling({
-                    ...exportOptions,
+                    ...buildQROptions(exportSize, exportSize),
                     type: 'svg'
                 });
                 await svgExporter.download({
@@ -559,16 +768,18 @@
                 return;
             }
 
-            // PNG / WEBP / JPEG
-            const rasterExporter = new QRCodeStyling({
-                ...exportOptions,
-                type: 'canvas'
-            });
+            // Framed Canvas for PNG / WEBP / JPEG
+            const framedCanvas = await createFramedExportCanvas(exportSize);
+            const mimeType = (extension === 'webp') ? 'image/webp' : 'image/png';
+            const dataUrl = framedCanvas.toDataURL(mimeType, 0.98);
 
-            await rasterExporter.download({
-                name: `qrcode-${Date.now()}`,
-                extension: extension === 'webp' ? 'png' : extension
-            });
+            const downloadLink = document.createElement('a');
+            downloadLink.href = dataUrl;
+            downloadLink.download = `qrcode-${Date.now()}.${extension}`;
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+
             showToast(t.toast_download_done.replace('{ext}', extension.toUpperCase()), 'success');
 
         } catch (err) {
@@ -580,13 +791,8 @@
     // High quality printable PDF generator using jsPDF
     async function exportToPdf() {
         const exportSize = 1000;
-        const tempQr = new QRCodeStyling(buildQROptions(exportSize, exportSize));
-        const rawBlob = await tempQr.getRawData('png');
-        const imgDataUrl = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(reader.result);
-            reader.readAsDataURL(rawBlob);
-        });
+        const framedCanvas = await createFramedExportCanvas(exportSize);
+        const imgDataUrl = framedCanvas.toDataURL('image/png');
 
         // Initialize jsPDF
         const { jsPDF } = window.jspdf || {};
@@ -617,21 +823,16 @@
         doc.setTextColor(148, 163, 184);
         doc.text('Generated High-Resolution Document', pageWidth - 14, 18, { align: 'right' });
 
-        // Centered QR Code
-        const qrDisplaySize = 130; // mm
+        // Centered QR Code with Frame
+        const qrDisplaySize = 135; // mm
         const qrX = (pageWidth - qrDisplaySize) / 2;
-        const qrY = 48;
+        const qrY = 46;
 
-        // Border frame around QR
-        doc.setDrawColor(226, 232, 240);
-        doc.setLineWidth(0.8);
-        doc.roundedRect(qrX - 6, qrY - 6, qrDisplaySize + 12, qrDisplaySize + 12, 4, 4, 'S');
-
-        // Add QR Image
+        // Add Framed QR Image
         doc.addImage(imgDataUrl, 'PNG', qrX, qrY, qrDisplaySize, qrDisplaySize);
 
         // Metadata box below QR
-        const boxY = qrY + qrDisplaySize + 14;
+        const boxY = qrY + qrDisplaySize + 16;
         doc.setFillColor(248, 250, 252);
         doc.roundedRect(20, boxY, pageWidth - 40, 32, 3, 3, 'F');
         doc.setDrawColor(226, 232, 240);
@@ -646,7 +847,6 @@
         doc.setFontSize(9);
         doc.setTextColor(71, 85, 105);
         
-        // Truncate long URLs gracefully
         let displayData = state.data;
         if (displayData.length > 70) {
             displayData = displayData.substring(0, 67) + '...';
@@ -662,7 +862,7 @@
         doc.save(`qrcode-${Date.now()}.pdf`);
     }
 
-    // Direct Copy to Clipboard (PNG Blob)
+    // Direct Copy to Clipboard (Framed PNG Blob)
     async function copyToClipboard() {
         const t = translations[state.lang];
         try {
@@ -670,9 +870,8 @@
                 throw new Error('Clipboard API not supported in current context');
             }
 
-            const exportSize = 800;
-            const tempQr = new QRCodeStyling(buildQROptions(exportSize, exportSize));
-            const blob = await tempQr.getRawData('png');
+            const framedCanvas = await createFramedExportCanvas(800);
+            const blob = await new Promise(resolve => framedCanvas.toBlob(resolve, 'image/png'));
 
             await navigator.clipboard.write([
                 new ClipboardItem({ 'image/png': blob })
@@ -693,16 +892,24 @@
         state.fgColor = '#0f172a';
         state.bgColor = '#ffffff';
         state.isTransparent = false;
+
+        state.frameStyle = 'card';
+        state.framePadding = 20;
+        state.frameBorderWidth = 2;
+        state.frameBorderRadius = 16;
+        state.frameColor = '#cbd5e1';
+        state.badgeText = 'SCAN ME';
+
         state.dotsStyle = 'square';
         state.cornersSquareStyle = 'square';
         state.cornersDotStyle = 'square';
         state.logoDataUrl = null;
         state.logoName = '';
         state.size = 1000;
-        state.margin = 15;
+        state.margin = 10;
         state.ecc = 'Q';
 
-        // UI updates
+        // UI inputs
         elements.urlInput.value = 'https://github.com/AMK500/Create_a-QR_code';
         elements.fgColor.value = '#0f172a';
         elements.fgColorHex.value = '#0f172a';
@@ -712,28 +919,41 @@
         elements.bgColorRow.style.opacity = '1';
         elements.bgColorRow.style.pointerEvents = 'auto';
 
+        // Frame UI
+        elements.framePaddingSlider.value = 20;
+        elements.framePaddingVal.textContent = '20 px';
+        elements.frameBorderSlider.value = 2;
+        elements.frameBorderVal.textContent = '2 px';
+        elements.frameRadiusSlider.value = 16;
+        elements.frameRadiusVal.textContent = '16 px';
+        elements.frameColor.value = '#cbd5e1';
+        elements.frameColorHex.value = '#cbd5e1';
+        elements.frameBadgeText.value = 'SCAN ME';
+
+        document.querySelectorAll('#frameStyleGroup .pill-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.value === 'card');
+        });
+
+        // Sliders
         elements.sizeSlider.value = 1000;
         elements.sizeVal.textContent = '1000 × 1000 px';
-        elements.marginSlider.value = 15;
-        elements.marginVal.textContent = '15 px';
+        elements.marginSlider.value = 10;
+        elements.marginVal.textContent = '10 px';
 
-        // Reset tabs
+        // Tabs
         elements.typeTabs.forEach(t => t.classList.toggle('active', t.dataset.type === 'url'));
         elements.typeViews.forEach(v => v.classList.toggle('active', v.id === 'view-url'));
 
-        // Reset pill buttons
-        document.querySelectorAll('.pill-group .pill-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        document.querySelector('#dotsStyleGroup [data-value="square"]')?.classList.add('active');
-        document.querySelector('#cornersSquareGroup [data-value="square"]')?.classList.add('active');
-        document.querySelector('#cornersDotGroup [data-value="square"]')?.classList.add('active');
-        document.querySelector('#eccGroup [data-value="Q"]')?.classList.add('active');
+        // Pill buttons
+        document.querySelectorAll('#dotsStyleGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.value === 'square'));
+        document.querySelectorAll('#cornersSquareGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.value === 'square'));
+        document.querySelectorAll('#cornersDotGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.value === 'square'));
+        document.querySelectorAll('#eccGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.value === 'Q'));
 
-        // Reset Swatches
+        // Swatches
         elements.paletteSwatches.forEach(s => s.classList.toggle('active', s.dataset.color === '#0f172a'));
 
-        // Reset Logo
+        // Logo
         elements.logoFileInput.value = '';
         elements.logoPreviewRow.classList.add('hidden');
         elements.logoDropzone.classList.remove('hidden');
@@ -850,6 +1070,54 @@
             });
         });
 
+        // Frame Controls (NEW)
+        elements.frameStyleGroup.addEventListener('click', (e) => {
+            const btn = e.target.closest('.pill-btn');
+            if (!btn) return;
+            elements.frameStyleGroup.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.frameStyle = btn.dataset.value;
+            scheduleRender();
+        });
+
+        elements.framePaddingSlider.addEventListener('input', (e) => {
+            state.framePadding = Number(e.target.value);
+            elements.framePaddingVal.textContent = `${e.target.value} px`;
+            scheduleRender();
+        });
+
+        elements.frameBorderSlider.addEventListener('input', (e) => {
+            state.frameBorderWidth = Number(e.target.value);
+            elements.frameBorderVal.textContent = `${e.target.value} px`;
+            scheduleRender();
+        });
+
+        elements.frameRadiusSlider.addEventListener('input', (e) => {
+            state.frameBorderRadius = Number(e.target.value);
+            elements.frameRadiusVal.textContent = `${e.target.value} px`;
+            scheduleRender();
+        });
+
+        elements.frameColor.addEventListener('input', (e) => {
+            state.frameColor = e.target.value;
+            elements.frameColorHex.value = e.target.value;
+            scheduleRender();
+        });
+        elements.frameColorHex.addEventListener('change', (e) => {
+            let val = e.target.value.trim();
+            if (!val.startsWith('#')) val = '#' + val;
+            if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                state.frameColor = val;
+                elements.frameColor.value = val;
+                scheduleRender();
+            }
+        });
+
+        elements.frameBadgeText.addEventListener('input', (e) => {
+            state.badgeText = e.target.value.trim() || 'SCAN ME';
+            scheduleRender();
+        });
+
         // Shape Pill Groups
         const setupPillGroup = (groupEl, stateProp) => {
             if (!groupEl) return;
@@ -885,7 +1153,6 @@
                 elements.logoPreviewRow.classList.remove('hidden');
                 elements.logoDropzone.classList.add('hidden');
 
-                // If user uploads logo, recommend high error correction level
                 state.ecc = 'H';
                 document.querySelectorAll('#eccGroup .pill-btn').forEach(b => {
                     b.classList.toggle('active', b.dataset.value === 'H');
