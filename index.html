@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مولد رمز الاستجابة السريعة QR Code متقدم واحترافي - صمم وخصص وحمل رمز QR بدقة عالية بصيغ متعددة مجاناً">
+    <title>QR Code Studio | صانع رموز QR الاحترافي</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+    <!-- Background Glow Effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-wrapper">
+        <!-- Navigation Bar -->
+        <header class="app-header">
+            <div class="header-container">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                            <path d="M7 17v.01"></path>
+                            <path d="M17 7v.01"></path>
+                            <path d="M7 7v.01"></path>
+                            <path d="M17 17v.01"></path>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">QR Code <span class="gradient-text">Studio</span></span>
+                        <span class="brand-badge" data-i18n="badge_pro">PRO</span>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Language Selector -->
+                    <button id="langToggleBtn" class="action-btn" title="تغيير اللغة / Change Language" aria-label="Change Language">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span id="langLabel">English</span>
+                    </button>
+
+                    <!-- Theme Selector (Dark/Light) -->
+                    <button id="themeToggleBtn" class="action-btn icon-only" title="تغيير المظهر / Toggle Theme" aria-label="Toggle Theme">
+                        <svg id="themeIconSun" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg id="themeIconMoon" class="btn-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- GitHub Link -->
+                    <a href="https://github.com/AMK500/Create_a-QR_code" target="_blank" rel="noopener noreferrer" class="action-btn icon-only github-btn" title="GitHub Repository">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <div class="hero-section">
+                <h1 class="hero-title" data-i18n="hero_title">حوّل أي رابط إلى <span class="gradient-text">رمز QR</span> احترافي</h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">خصص الألوان، الشفافية، الإطارات، والشعار، وحمّل الرمز بصيغ متعددة بجودة فائقة تناسب الطباعة والويب</p>
+            </div>
+
+            <div class="studio-grid">
+                <!-- Controls Column -->
+                <div class="controls-column">
+                    <!-- Type Selector Tabs -->
+                    <div class="card tabs-card">
+                        <div class="content-type-tabs" role="tablist">
+                            <button class="type-tab active" data-type="url" role="tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                <span data-i18n="tab_url">رابط URL</span>
+                            </button>
+                            <button class="type-tab" data-type="text" role="tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="10" y1="12" x2="20" y2="12"></line><line x1="6" y1="17" x2="20" y2="17"></line></svg>
+                                <span data-i18n="tab_text">نص حر</span>
+                            </button>
+                            <button class="type-tab" data-type="whatsapp" role="tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                <span data-i18n="tab_whatsapp">واتساب</span>
+                            </button>
+                            <button class="type-tab" data-type="wifi" role="tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+                                <span data-i18n="tab_wifi">واي فاي</span>
+                            </button>
+                            <button class="type-tab" data-type="email" role="tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span data-i18n="tab_email">بريد إلكتروني</span>
+                            </button>
+                            <button class="type-tab" data-type="phone" role="tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <span data-i18n="tab_phone">هاتف</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Input Fields Card -->
+                    <div class="card content-input-card">
+                        <!-- URL Input View -->
+                        <div id="view-url" class="type-view active">
+                            <label class="field-label" for="urlInput" data-i18n="label_url">أدخل الرابط الإلكتروني (URL)</label>
+                            <div class="input-group">
+                                <div class="input-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                </div>
+                                <input type="url" id="urlInput" class="text-input" placeholder="https://example.com" value="https://github.com/AMK500/Create_a-QR_code">
+                                <button type="button" class="clear-input-btn" id="clearUrlBtn" title="مسح">✕</button>
+                            </div>
+                        </div>
+
+                        <!-- Text Input View -->
+                        <div id="view-text" class="type-view">
+                            <label class="field-label" for="textInput" data-i18n="label_text">أدخل النص المراد تحويله</label>
+                            <textarea id="textInput" class="text-input textarea" rows="3" placeholder="اكتب أي نص أو رسالة هنا..."></textarea>
+                        </div>
+
+                        <!-- WhatsApp Input View -->
+                        <div id="view-whatsapp" class="type-view">
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label class="field-label" for="waPhone" data-i18n="label_wa_phone">رقم الهاتف (مع الرمز الدولي بدون +)</label>
+                                    <input type="tel" id="waPhone" class="text-input" placeholder="201012345678">
+                                </div>
+                            </div>
+                            <div class="form-group mt-3">
+                                <label class="field-label" for="waMessage" data-i18n="label_wa_msg">رسالة أولية (اختياري)</label>
+                                <textarea id="waMessage" class="text-input textarea" rows="2" placeholder="مرحباً، أود الاستفسار عن..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Wi-Fi Input View -->
+                        <div id="view-wifi" class="type-view">
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label class="field-label" for="wifiSsid" data-i18n="label_wifi_ssid">اسم الشبكة (SSID)</label>
+                                    <input type="text" id="wifiSsid" class="text-input" placeholder="MyHomeNetwork">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label class="field-label" for="wifiType" data-i18n="label_wifi_type">نوع التشفير</label>
+                                    <select id="wifiType" class="text-input select-input">
+                                        <option value="WPA">WPA/WPA2/WPA3</option>
+                                        <option value="WEP">WEP</option>
+                                        <option value="nopass" data-i18n="wifi_nopass">بدون كلمة سر</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group mt-3" id="wifiPassGroup">
+                                <label class="field-label" for="wifiPass" data-i18n="label_wifi_pass">كلمة مرور الشبكة</label>
+                                <input type="password" id="wifiPass" class="text-input" placeholder="••••••••">
+                            </div>
+                        </div>
+
+                        <!-- Email Input View -->
+                        <div id="view-email" class="type-view">
+                            <div class="form-group">
+                                <label class="field-label" for="emailTo" data-i18n="label_email_to">البريد الإلكتروني المستلم</label>
+                                <input type="email" id="emailTo" class="text-input" placeholder="name@example.com">
+                            </div>
+                            <div class="form-group mt-3">
+                                <label class="field-label" for="emailSub" data-i18n="label_email_sub">موضوع الرسالة</label>
+                                <input type="text" id="emailSub" class="text-input" placeholder="عنوان الاستفسار">
+                            </div>
+                            <div class="form-group mt-3">
+                                <label class="field-label" for="emailBody" data-i18n="label_email_body">نص الرسالة</label>
+                                <textarea id="emailBody" class="text-input textarea" rows="2" placeholder="اكتب محتوى الرسالة هنا..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Phone Input View -->
+                        <div id="view-phone" class="type-view">
+                            <label class="field-label" for="phoneInput" data-i18n="label_phone">رقم الهاتف للاتصال المباشر</label>
+                            <input type="tel" id="phoneInput" class="text-input" placeholder="+20 10 1234 5678">
+                        </div>
+                    </div>
+
+                    <!-- Customization Accordion/Sections -->
+                    <div class="customization-accordion">
+                        
+                        <!-- 1. Colors & Transparency Section -->
+                        <div class="accordion-item open">
+                            <button class="accordion-header" type="button">
+                                <span class="acc-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                                    <span data-i18n="sec_colors">الألوان والشفافية</span>
+                                </span>
+                                <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <!-- Foreground Color -->
+                                <div class="control-row">
+                                    <div class="control-info">
+                                        <label class="control-label" for="fgColor" data-i18n="label_fg_color">لون رمز QR</label>
+                                        <span class="control-desc" data-i18n="desc_fg_color">اللون الرئيسي للرمز ونقاطه</span>
+                                    </div>
+                                    <div class="color-picker-wrap">
+                                        <input type="color" id="fgColor" value="#0f172a" class="color-input">
+                                        <input type="text" id="fgColorHex" value="#0f172a" maxlength="7" class="hex-input">
+                                    </div>
+                                </div>
+
+                                <!-- Preset Color Palette for Foreground -->
+                                <div class="palette-row">
+                                    <span class="palette-title" data-i18n="palette_presets">ألوان سريعة:</span>
+                                    <div class="palette-swatches">
+                                        <button type="button" class="swatch active" style="--c:#0f172a" data-color="#0f172a" title="Black"></button>
+                                        <button type="button" class="swatch" style="--c:#2563eb" data-color="#2563eb" title="Royal Blue"></button>
+                                        <button type="button" class="swatch" style="--c:#059669" data-color="#059669" title="Emerald"></button>
+                                        <button type="button" class="swatch" style="--c:#7c3aed" data-color="#7c3aed" title="Purple"></button>
+                                        <button type="button" class="swatch" style="--c:#db2777" data-color="#db2777" title="Pink"></button>
+                                        <button type="button" class="swatch" style="--c:#ea580c" data-color="#ea580c" title="Orange"></button>
+                                        <button type="button" class="swatch" style="--c:#0891b2" data-color="#0891b2" title="Cyan"></button>
+                                    </div>
+                                </div>
+
+                                <div class="divider"></div>
+
+                                <!-- Transparent Background Switch -->
+                                <div class="control-row">
+                                    <div class="control-info">
+                                        <label class="control-label" for="bgTransparentToggle" data-i18n="label_bg_transparent">خلفية شفافة (Transparent)</label>
+                                        <span class="control-desc" data-i18n="desc_bg_transparent">تفريغ الخلفية كلياً لدمج الرمز فوق أي تصميم</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="bgTransparentToggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <!-- Background Color (Disabled when transparent is true) -->
+                                <div class="control-row" id="bgColorRow">
+                                    <div class="control-info">
+                                        <label class="control-label" for="bgColor" data-i18n="label_bg_color">لون الخلفية</label>
+                                        <span class="control-desc" data-i18n="desc_bg_color">لون المساحة المحيطة وخلفية الرمز</span>
+                                    </div>
+                                    <div class="color-picker-wrap">
+                                        <input type="color" id="bgColor" value="#ffffff" class="color-input">
+                                        <input type="text" id="bgColorHex" value="#ffffff" maxlength="7" class="hex-input">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Shapes & Style Section -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" type="button">
+                                <span class="acc-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                    <span data-i18n="sec_style">الأشكال والأنماط</span>
+                                </span>
+                                <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <!-- Dots Style -->
+                                <div class="control-block">
+                                    <label class="control-label" data-i18n="label_dots_style">شكل نقاط الرمز الداخلية</label>
+                                    <div class="pill-group" id="dotsStyleGroup">
+                                        <button type="button" class="pill-btn active" data-value="square" data-i18n="shape_square">مربعات</button>
+                                        <button type="button" class="pill-btn" data-value="dots" data-i18n="shape_dots">دوائر</button>
+                                        <button type="button" class="pill-btn" data-value="rounded" data-i18n="shape_rounded">حواف ناعمة</button>
+                                        <button type="button" class="pill-btn" data-value="extra-rounded" data-i18n="shape_extra_rounded">دائرية كلياً</button>
+                                        <button type="button" class="pill-btn" data-value="classy" data-i18n="shape_classy">عصري</button>
+                                        <button type="button" class="pill-btn" data-value="classy-rounded" data-i18n="shape_classy_rounded">عصري ناعم</button>
+                                    </div>
+                                </div>
+
+                                <div class="divider"></div>
+
+                                <!-- Corner Squares Style -->
+                                <div class="control-block">
+                                    <label class="control-label" data-i18n="label_corners_square_style">شكل مربعات الزوايا الرئيسية</label>
+                                    <div class="pill-group" id="cornersSquareGroup">
+                                        <button type="button" class="pill-btn active" data-value="square" data-i18n="shape_square">مربع كلاسيكي</button>
+                                        <button type="button" class="pill-btn" data-value="extra-rounded" data-i18n="shape_rounded">منحني</button>
+                                        <button type="button" class="pill-btn" data-value="dot" data-i18n="shape_circle">دائري</button>
+                                    </div>
+                                </div>
+
+                                <div class="divider"></div>
+
+                                <!-- Corner Dots Style -->
+                                <div class="control-block">
+                                    <label class="control-label" data-i18n="label_corners_dot_style">شكل نقطة مركز الزوايا</label>
+                                    <div class="pill-group" id="cornersDotGroup">
+                                        <button type="button" class="pill-btn active" data-value="square" data-i18n="shape_square">مربع</button>
+                                        <button type="button" class="pill-btn" data-value="dot" data-i18n="shape_circle">دائري</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Logo & Icon in Center -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" type="button">
+                                <span class="acc-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M20.4 14.5L16 10 4 20"></path></svg>
+                                    <span data-i18n="sec_logo">إضافة شعار بالمنتصف</span>
+                                </span>
+                                <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="logo-upload-wrap">
+                                    <div class="upload-dropzone" id="logoDropzone">
+                                        <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="file-input-hidden">
+                                        <div class="dropzone-content">
+                                            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                            <p class="dropzone-text" data-i18n="upload_logo_text">اسحب وأفلت شعارك هنا أو اضغط للاختيار</p>
+                                            <span class="dropzone-hint" data-i18n="upload_logo_hint">يدعم صيغ PNG, SVG, JPG (يفضل خلفية شفافة)</span>
+                                        </div>
+                                    </div>
+                                    <div class="logo-preview-row hidden" id="logoPreviewRow">
+                                        <div class="logo-thumb-container">
+                                            <img id="logoPreviewImg" src="" alt="Logo Preview" class="logo-thumb">
+                                        </div>
+                                        <div class="logo-info">
+                                            <span id="logoFileName" class="logo-name">logo.png</span>
+                                            <button type="button" id="removeLogoBtn" class="btn-remove-logo" data-i18n="btn_remove_logo">إزالة الشعار</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Dimensions & Quality Section -->
+                        <div class="accordion-item">
+                            <button class="accordion-header" type="button">
+                                <span class="acc-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                    <span data-i18n="sec_dimensions">الدقة وتصحيح الأخطاء</span>
+                                </span>
+                                <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <!-- Size Slider -->
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label class="control-label" for="sizeSlider" data-i18n="label_size">دقة الصورة عند التحميل</label>
+                                        <span class="slider-val" id="sizeVal">1000 × 1000 px</span>
+                                    </div>
+                                    <input type="range" id="sizeSlider" min="300" max="2500" step="50" value="1000" class="range-slider">
+                                </div>
+
+                                <div class="divider"></div>
+
+                                <!-- Margin Slider -->
+                                <div class="slider-group">
+                                    <div class="slider-header">
+                                        <label class="control-label" for="marginSlider" data-i18n="label_margin">الهامش المحيط (Padding)</label>
+                                        <span class="slider-val" id="marginVal">15 px</span>
+                                    </div>
+                                    <input type="range" id="marginSlider" min="0" max="50" step="5" value="15" class="range-slider">
+                                </div>
+
+                                <div class="divider"></div>
+
+                                <!-- Error Correction -->
+                                <div class="control-block">
+                                    <div class="control-info mb-2">
+                                        <label class="control-label" data-i18n="label_ecc">مستوى تصحيح الأخطاء (Error Correction)</label>
+                                        <span class="control-desc" data-i18n="desc_ecc">كلما زاد المستوى زادت إمكانية قراءة الرمز عند تلفه أو عند إضافة شعار</span>
+                                    </div>
+                                    <div class="pill-group" id="eccGroup">
+                                        <button type="button" class="pill-btn" data-value="L" title="7% Recoverable">L (7%)</button>
+                                        <button type="button" class="pill-btn" data-value="M" title="15% Recoverable">M (15%)</button>
+                                        <button type="button" class="pill-btn active" data-value="Q" title="25% Recoverable">Q (25%)</button>
+                                        <button type="button" class="pill-btn" data-value="H" title="30% Recoverable">H (30%)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Live Preview Column -->
+                <div class="preview-column">
+                    <div class="sticky-preview-card card">
+                        <div class="preview-header">
+                            <div class="preview-badge">
+                                <span class="status-indicator"></span>
+                                <span data-i18n="preview_badge">معاينة حية ومباشرة</span>
+                            </div>
+                            <button type="button" id="resetBtn" class="btn-text-action" title="إعادة ضبط للافتراضي">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+                                <span data-i18n="btn_reset">إعادة ضبط</span>
+                            </button>
+                        </div>
+
+                        <!-- QR Canvas Container with Checkerboard for Transparency -->
+                        <div class="qr-stage-wrapper">
+                            <div class="qr-stage" id="qrStage">
+                                <div id="qrCodeContainer" class="qr-code-element"></div>
+                                <div id="qrLoadingSpinner" class="qr-spinner hidden">
+                                    <div class="spinner-circle"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Details Bar -->
+                        <div class="preview-meta">
+                            <div class="meta-item">
+                                <span class="meta-label" data-i18n="meta_type">النوع:</span>
+                                <span class="meta-value" id="metaTypeBadge">URL</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label" data-i18n="meta_status">الشفافية:</span>
+                                <span class="meta-value" id="metaTransparentBadge" data-i18n="meta_opaque">معتم</span>
+                            </div>
+                        </div>
+
+                        <!-- Download & Export Section -->
+                        <div class="export-section">
+                            <span class="export-title" data-i18n="export_title">تحميل الرمز بصيغ متعددة:</span>
+                            
+                            <!-- Main Download Buttons Grid -->
+                            <div class="download-grid">
+                                <button type="button" id="downloadPngBtn" class="dl-btn dl-primary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                    <div class="dl-text">
+                                        <span class="dl-name">PNG</span>
+                                        <span class="dl-sub" data-i18n="format_png_sub">صورة قياسية عالية الدقة</span>
+                                    </div>
+                                </button>
+
+                                <button type="button" id="downloadSvgBtn" class="dl-btn dl-secondary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                                    <div class="dl-text">
+                                        <span class="dl-name">SVG</span>
+                                        <span class="dl-sub" data-i18n="format_svg_sub">فيكتور غير محدود الدقة</span>
+                                    </div>
+                                </button>
+
+                                <button type="button" id="downloadPdfBtn" class="dl-btn dl-secondary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                    <div class="dl-text">
+                                        <span class="dl-name">PDF</span>
+                                        <span class="dl-sub" data-i18n="format_pdf_sub">مستند جاهز للطباعة</span>
+                                    </div>
+                                </button>
+
+                                <button type="button" id="downloadWebpBtn" class="dl-btn dl-secondary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                    <div class="dl-text">
+                                        <span class="dl-name">WEBP / JPG</span>
+                                        <span class="dl-sub" data-i18n="format_webp_sub">حجم فائق الصغر للويب</span>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <!-- Quick Action: Copy to Clipboard -->
+                            <button type="button" id="copyClipboardBtn" class="copy-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <span data-i18n="btn_copy_clipboard">نسخ صورة الرمز إلى الحافظة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast Notification Area -->
+        <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>
+                <span data-i18n="footer_created">تم التطوير بكل شغف</span> &bull; 
+                <a href="https://github.com/AMK500/Create_a-QR_code" target="_blank" rel="noopener noreferrer">AMK500 / Create_a-QR_code</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- QR Code Styling Library (Primary for advanced shapes, colors, and direct vector SVG generation) -->
+    <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <!-- jsPDF for High-Quality Printable PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
