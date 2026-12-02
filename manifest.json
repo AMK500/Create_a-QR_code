@@ -1,0 +1,42 @@
+{
+  "name": "QR Code Studio | صانع رموز QR الاحترافي",
+  "short_name": "QR Studio",
+  "description": "Generate custom QR codes with full color, transparency, frame, logo, and multi-format export (PNG, SVG, PDF, WEBP).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0f1d",
+  "theme_color": "#3b82f6",
+  "dir": "auto",
+  "lang": "ar",
+  "categories": ["utilities", "productivity", "design"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./Frame.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New QR Code",
+      "short_name": "New QR",
+      "url": "./index.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

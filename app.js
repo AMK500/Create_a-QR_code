@@ -123,7 +123,32 @@
             toast_download_done: 'تم تحميل ملف {ext} بنجاح!',
             toast_reset_done: 'تمت استعادة الإعدادات الافتراضية',
             toast_empty_input: 'يرجى إدخال رابط أو نص لإنشاء الرمز',
-            toast_copy_failed: 'تعذر النسخ التلقائي، يمكنك تحميل الصورة بدلاً من ذلك'
+            toast_copy_failed: 'تعذر النسخ التلقائي، يمكنك تحميل الصورة بدلاً من ذلك',
+
+            // Install & Extension Hub
+            nav_install: 'تثبيت الإضافة / التطبيق',
+            modal_title: 'تثبيت QR Code Studio على جهازك ومتصفحك',
+            modal_subtitle: 'اختر الطريقة المناسبة للوصول السريع والعمل بدون إنترنت',
+            tab_ext: 'إضافة للمتصفح (Extension)',
+            tab_pwa: 'تطبيق مستقل على الجهاز (PWA)',
+            ext_highlight: 'تحويل أي موقع تتصفحه إلى رمز QR بضغطة واحدة من شريط المتصفح!',
+            ext_desc: 'تعمل الإضافة مباشرة على متصفحات Chrome و Microsoft Edge و Brave بدون إنترنت، وتلتقط رابط الصفحة المفتوحة تلقائياً مع دعم الألوان والشفافية والإطار والتحميل بصيغ PNG و SVG.',
+            btn_download_ext: 'تحميل إضافة المتصفح (.zip)',
+            ext_steps_title: 'خطوات التثبيت في المتصفح (أقل من دقيقة):',
+            ext_step_1: 'قم بتحميل ملف <code>QR-Code-Studio-Extension.zip</code> وفك الضغط عنه في مجلد على جهازك.',
+            ext_step_2: 'افتح صفحة الإضافات في متصفحك وفعّل <strong>وضع المطور (Developer mode)</strong>:',
+            ext_step_3: 'اضغط على <strong>تحميل إضافة غير مضغوطة (Load unpacked)</strong> واختر المجلد الذي فككت الضغط إليه — وستظهر الأيقونة فوراً في شريط المتصفح!',
+            copy_chip: 'نسخ',
+            pwa_highlight: 'ثبّت الاستوديو الكامل كتطبيق على سطح المكتب أو الهاتف!',
+            pwa_desc: 'يُثبّت مباشرة من المتصفح بنافذة مستقلة، ويعمل بالكامل بدون اتصال بالإنترنت (Offline) مع دعم PDF والشفافية والشعار.',
+            btn_install_pwa: 'تثبيت التطبيق الآن بضغطة واحدة',
+            pwa_steps_title: 'أو التثبيت اليدوي من المتصفح:',
+            pwa_step_desktop: '<strong>الكمبيوتر (Chrome / Edge):</strong> اضغط على أيقونة التثبيت ⊕ في شريط العنوان بالأعلى.',
+            pwa_step_mobile: '<strong>الموبايل (Android / iPhone):</strong> افتح قائمة المتصفح (أو زر المشاركة في Safari) واختر <strong>إضافة إلى الشاشة الرئيسية / Install App</strong>.',
+            pwa_installed: 'التطبيق مثبت بالفعل على جهازك! يمكنك فتحه من سطح المكتب أو قائمة التطبيقات.',
+            pwa_manual_note: 'اضغط على أيقونة التثبيت (⊕) في شريط عنوان المتصفح بالأعلى لإتمام التثبيت.',
+            toast_ext_downloaded: 'تم بدء تحميل إضافة المتصفح! اتبع الخطوات لتفعيلها.',
+            toast_url_copied: 'تم نسخ الرابط! الصقه في شريط العنوان بالمتصفح.'
         },
         en: {
             page_title: 'QR Code Studio | Professional QR Code Generator',
@@ -235,7 +260,32 @@
             toast_download_done: '{ext} file downloaded successfully!',
             toast_reset_done: 'Settings restored to defaults',
             toast_empty_input: 'Please enter a valid link or text to generate QR',
-            toast_copy_failed: 'Direct clipboard copy failed. Please use download instead.'
+            toast_copy_failed: 'Direct clipboard copy failed. Please use download instead.',
+
+            // Install & Extension Hub
+            nav_install: 'Install App / Extension',
+            modal_title: 'Install QR Code Studio on Your Device & Browser',
+            modal_subtitle: 'Choose your preferred way for 1-click access and full offline support',
+            tab_ext: 'Browser Extension',
+            tab_pwa: 'Desktop / Mobile App (PWA)',
+            ext_highlight: 'Turn any webpage you visit into a custom QR code in 1 click from your toolbar!',
+            ext_desc: 'Works offline on Chrome, Microsoft Edge, and Brave. Automatically captures the active tab URL with colors, transparency, frame, and PNG/SVG export.',
+            btn_download_ext: 'Download Browser Extension (.zip)',
+            ext_steps_title: 'Quick Browser Installation (under 1 minute):',
+            ext_step_1: 'Download <code>QR-Code-Studio-Extension.zip</code> and extract it to a folder on your device.',
+            ext_step_2: 'Open your browser extensions page and enable <strong>Developer mode</strong>:',
+            ext_step_3: 'Click <strong>Load unpacked</strong> and select the extracted folder — the icon will appear in your browser toolbar right away!',
+            copy_chip: 'Copy',
+            pwa_highlight: 'Install the full studio as a standalone Desktop or Mobile App!',
+            pwa_desc: 'Installs directly through your browser into its own window and works 100% offline with full PDF, transparency, and logo support.',
+            btn_install_pwa: 'Install App Now (1-Click)',
+            pwa_steps_title: 'Or install manually via browser menu:',
+            pwa_step_desktop: '<strong>Desktop (Chrome / Edge):</strong> Click the Install icon (⊕) on the right side of the address bar.',
+            pwa_step_mobile: '<strong>Mobile (Android / iPhone):</strong> Open the browser menu (or Share in Safari) and select <strong>Add to Home Screen / Install App</strong>.',
+            pwa_installed: 'App is already installed on your device! Launch it from your Desktop or App Drawer.',
+            pwa_manual_note: 'Click the Install icon (⊕) in your browser address bar above, or follow the manual steps below.',
+            toast_ext_downloaded: 'Extension ZIP download started! Follow the 3 steps to enable it.',
+            toast_url_copied: 'Address copied! Paste it into your browser address bar.'
         }
     };
 
@@ -363,6 +413,18 @@
         downloadPdfBtn: document.getElementById('downloadPdfBtn'),
         downloadWebpBtn: document.getElementById('downloadWebpBtn'),
         copyClipboardBtn: document.getElementById('copyClipboardBtn'),
+
+        // Install Hub & PWA
+        installHubBtn: document.getElementById('installHubBtn'),
+        installModal: document.getElementById('installModal'),
+        closeInstallModalBtn: document.getElementById('closeInstallModalBtn'),
+        modalTabs: document.querySelectorAll('.modal-tab'),
+        installPanelExtension: document.getElementById('installPanelExtension'),
+        installPanelPwa: document.getElementById('installPanelPwa'),
+        downloadExtZipBtn: document.getElementById('downloadExtZipBtn'),
+        pwaInstallBtn: document.getElementById('pwaInstallBtn'),
+        pwaStatusNote: document.getElementById('pwaStatusNote'),
+        copyUrlChips: document.querySelectorAll('.copy-url-chip'),
 
         toastContainer: document.getElementById('toastContainer')
     };
@@ -1213,6 +1275,109 @@
 
         // Clipboard
         elements.copyClipboardBtn.addEventListener('click', copyToClipboard);
+
+        // Install Hub Modal
+        initInstallHub();
+    }
+
+    // -------------------------------------------------------------
+    // PWA Service Worker & Install Hub Logic
+    // -------------------------------------------------------------
+    let deferredInstallPrompt = null;
+
+    function initInstallHub() {
+        // Register Service Worker for offline PWA support
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+            navigator.serviceWorker.register('./sw.js').catch((err) => {
+                console.warn('ServiceWorker registration failed:', err);
+            });
+        }
+
+        // Capture native browser install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            if (elements.pwaStatusNote) {
+                elements.pwaStatusNote.classList.add('hidden');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            if (elements.pwaStatusNote) {
+                elements.pwaStatusNote.textContent = translations[state.lang].pwa_installed;
+                elements.pwaStatusNote.classList.remove('hidden');
+            }
+        });
+
+        // Open / Close Modal
+        const openModal = () => {
+            elements.installModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        };
+        const closeModal = () => {
+            elements.installModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        };
+
+        elements.installHubBtn?.addEventListener('click', openModal);
+        elements.closeInstallModalBtn?.addEventListener('click', closeModal);
+        elements.installModal?.addEventListener('click', (e) => {
+            if (e.target === elements.installModal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !elements.installModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Modal Tabs (Extension vs PWA)
+        elements.modalTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.installTab;
+                elements.modalTabs.forEach((t) => t.classList.toggle('active', t === tab));
+                elements.installPanelExtension.classList.toggle('active', target === 'extension');
+                elements.installPanelPwa.classList.toggle('active', target === 'pwa');
+            });
+        });
+
+        // Extension ZIP Download Toast
+        elements.downloadExtZipBtn?.addEventListener('click', () => {
+            showToast(translations[state.lang].toast_ext_downloaded, 'success');
+        });
+
+        // Copy chrome://extensions & edge://extensions chips
+        elements.copyUrlChips.forEach((chip) => {
+            chip.addEventListener('click', async () => {
+                const url = chip.dataset.copyUrl;
+                try {
+                    await navigator.clipboard.writeText(url);
+                    showToast(translations[state.lang].toast_url_copied, 'success');
+                } catch (_) {
+                    showToast(url, 'success');
+                }
+            });
+        });
+
+        // 1-Click PWA Install Button
+        elements.pwaInstallBtn?.addEventListener('click', async () => {
+            const t = translations[state.lang];
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                elements.pwaStatusNote.textContent = t.pwa_installed;
+                elements.pwaStatusNote.classList.remove('hidden');
+                return;
+            }
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                }
+            } else {
+                elements.pwaStatusNote.textContent = t.pwa_manual_note;
+                elements.pwaStatusNote.classList.remove('hidden');
+            }
+        });
     }
 
     // -------------------------------------------------------------

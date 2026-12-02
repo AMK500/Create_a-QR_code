@@ -18,6 +18,11 @@
     />
 
     <link rel="icon" href="./Frame.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css" />
@@ -60,6 +65,29 @@
           </div>
 
           <div class="header-actions">
+            <!-- Install App / Browser Extension Hub Button -->
+            <button
+              id="installHubBtn"
+              class="action-btn install-hub-btn"
+              title="تثبيت التطبيق أو إضافة المتصفح / Install App & Extension"
+              aria-label="Install App and Browser Extension"
+            >
+              <svg
+                class="btn-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="install-btn-label" data-i18n="nav_install"
+                >تثبيت الإضافة / التطبيق</span
+              >
+            </button>
+
             <!-- Language Selector -->
             <button
               id="langToggleBtn"
@@ -1395,6 +1423,137 @@
         </div>
       </main>
 
+      <!-- Install App & Browser Extension Modal -->
+      <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <div class="modal-badge-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h2 id="installModalTitle" class="modal-title" data-i18n="modal_title">تثبيت QR Code Studio على جهازك ومتصفحك</h2>
+                <p class="modal-subtitle" data-i18n="modal_subtitle">اختر الطريقة المناسبة للوصول السريع والعمل بدون إنترنت</p>
+              </div>
+            </div>
+            <button type="button" id="closeInstallModalBtn" class="modal-close-btn" aria-label="Close">✕</button>
+          </div>
+
+          <div class="modal-tabs" role="tablist">
+            <button type="button" class="modal-tab active" data-install-tab="extension" data-i18n="tab_ext">
+              إضافة للمتصفح (Extension)
+            </button>
+            <button type="button" class="modal-tab" data-install-tab="pwa" data-i18n="tab_pwa">
+              تطبيق مستقل على الجهاز (PWA)
+            </button>
+          </div>
+
+          <!-- Extension Panel -->
+          <div id="installPanelExtension" class="modal-panel active">
+            <div class="install-feature-box">
+              <div class="feature-highlight">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                  <line x1="16" y1="8" x2="2" y2="22"></line>
+                  <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                </svg>
+                <span data-i18n="ext_highlight">تحويل أي موقع تتصفحه إلى رمز QR بضغطة واحدة من شريط المتصفح!</span>
+              </div>
+              <p class="feature-desc" data-i18n="ext_desc">
+                تعمل الإضافة مباشرة على متصفحات Chrome و Microsoft Edge و Brave بدون إنترنت، وتلتقط رابط الصفحة المفتوحة تلقائياً مع دعم الألوان والشفافية والإطار والتحميل بصيغ PNG و SVG.
+              </p>
+              <a
+                href="./QR-Code-Studio-Extension.zip"
+                download="QR-Code-Studio-Extension.zip"
+                id="downloadExtZipBtn"
+                class="modal-primary-btn"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="btn_download_ext">تحميل إضافة المتصفح (.zip)</span>
+              </a>
+            </div>
+
+            <div class="install-steps">
+              <h3 class="steps-heading" data-i18n="ext_steps_title">خطوات التثبيت في المتصفح (أقل من دقيقة):</h3>
+              <ol class="steps-list">
+                <li>
+                  <span class="step-num">1</span>
+                  <span data-i18n="ext_step_1">قم بتحميل ملف <code>QR-Code-Studio-Extension.zip</code> وفك الضغط عنه في مجلد على جهازك.</span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div>
+                    <span data-i18n="ext_step_2">افتح صفحة الإضافات في متصفحك وفعّل <strong>وضع المطور (Developer mode)</strong>:</span>
+                    <div class="browser-links-row">
+                      <button type="button" class="copy-url-chip" data-copy-url="chrome://extensions">
+                        <span>chrome://extensions</span>
+                        <small data-i18n="copy_chip">نسخ</small>
+                      </button>
+                      <button type="button" class="copy-url-chip" data-copy-url="edge://extensions">
+                        <span>edge://extensions</span>
+                        <small data-i18n="copy_chip">نسخ</small>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span data-i18n="ext_step_3">اضغط على <strong>تحميل إضافة غير مضغوطة (Load unpacked)</strong> واختر المجلد الذي فككت الضغط إليه — وستظهر الأيقونة فوراً في شريط المتصفح!</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- PWA Panel -->
+          <div id="installPanelPwa" class="modal-panel">
+            <div class="install-feature-box">
+              <div class="feature-highlight">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                <span data-i18n="pwa_highlight">ثبّت الاستوديو الكامل كتطبيق على سطح المكتب أو الهاتف!</span>
+              </div>
+              <p class="feature-desc" data-i18n="pwa_desc">
+                يُثبّت مباشرة من المتصفح بنافذة مستقلة، ويعمل بالكامل بدون اتصال بالإنترنت (Offline) مع دعم PDF والشفافية والشعار.
+              </p>
+              <button type="button" id="pwaInstallBtn" class="modal-primary-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3v12"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <rect x="3" y="17" width="18" height="4" rx="1"></rect>
+                </svg>
+                <span id="pwaInstallBtnText" data-i18n="btn_install_pwa">تثبيت التطبيق الآن بضغطة واحدة</span>
+              </button>
+              <p id="pwaStatusNote" class="pwa-status-note hidden"></p>
+            </div>
+
+            <div class="install-steps">
+              <h3 class="steps-heading" data-i18n="pwa_steps_title">أو التثبيت اليدوي من المتصفح:</h3>
+              <ul class="steps-list">
+                <li>
+                  <span class="step-num">•</span>
+                  <span data-i18n="pwa_step_desktop"><strong>الكمبيوتر (Chrome / Edge):</strong> اضغط على أيقونة التثبيت ⊕ في يمين/يسار شريط العنوان بالأعلى.</span>
+                </li>
+                <li>
+                  <span class="step-num">•</span>
+                  <span data-i18n="pwa_step_mobile"><strong>الموبايل (Android / iPhone):</strong> افتح قائمة المتصفح (أو زر المشاركة في Safari) واختر <strong>إضافة إلى الشاشة الرئيسية / Install App</strong>.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Toast Notification Area -->
       <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
@@ -1412,10 +1571,10 @@
       </footer>
     </div>
 
-    <!-- QR Code Styling Library -->
-    <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-    <!-- jsPDF for High-Quality Printable PDF generation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- QR Code Styling Library (Local for Offline & PWA) -->
+    <script src="./vendor/qr-code-styling.js"></script>
+    <!-- jsPDF for High-Quality Printable PDF generation (Local for Offline & PWA) -->
+    <script src="./vendor/jspdf.umd.min.js"></script>
 
     <!-- Application Logic -->
     <script src="app.js"></script>

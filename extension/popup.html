@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Studio Extension</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body class="theme-dark">
+  <div class="ext-shell">
+    <!-- Top Header -->
+    <header class="ext-header">
+      <div class="ext-brand">
+        <div class="ext-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </div>
+        <div>
+          <div class="ext-title">QR Code <span class="grad">Studio</span></div>
+          <div class="ext-sub" data-i18n="ext_sub">تحويل الصفحة الحالية فوراً</div>
+        </div>
+      </div>
+
+      <div class="ext-head-btns">
+        <button id="extLangBtn" class="icon-btn" title="Language">EN</button>
+        <button id="extThemeBtn" class="icon-btn" title="Theme">☀</button>
+      </div>
+    </header>
+
+    <!-- URL Input -->
+    <div class="ext-input-wrap">
+      <label class="ext-label" for="extUrlInput" data-i18n="url_label">رابط الصفحة / النص</label>
+      <div class="ext-url-box">
+        <input type="text" id="extUrlInput" class="ext-input" placeholder="https://example.com" />
+        <button id="extCurrentTabBtn" class="tab-grab-btn" type="button" data-i18n-title="grab_tab" title="استخدام رابط التبويب الحالي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Preview Stage -->
+    <div class="ext-stage">
+      <div class="ext-qr-frame" id="extQrFrame">
+        <div id="extQrContainer"></div>
+      </div>
+    </div>
+
+    <!-- Quick Controls -->
+    <div class="ext-controls">
+      <div class="ctrl-item">
+        <span data-i18n="fg_color">لون الرمز</span>
+        <input type="color" id="extFgColor" value="#0f172a" class="mini-color" />
+      </div>
+      <div class="ctrl-item" id="extBgColorWrap">
+        <span data-i18n="bg_color">الخلفية</span>
+        <input type="color" id="extBgColor" value="#ffffff" class="mini-color" />
+      </div>
+      <label class="ctrl-check">
+        <input type="checkbox" id="extTransparent" />
+        <span data-i18n="transparent">شفاف</span>
+      </label>
+      <label class="ctrl-check">
+        <input type="checkbox" id="extFrameToggle" checked />
+        <span data-i18n="frame">إطار</span>
+      </label>
+    </div>
+
+    <div class="ext-dots-row">
+      <span class="ext-label-sm" data-i18n="dots_style">النمط:</span>
+      <div class="dots-pills" id="extDotsGroup">
+        <button type="button" class="dot-pill active" data-val="square" data-i18n="s_square">مربع</button>
+        <button type="button" class="dot-pill" data-val="dots" data-i18n="s_dots">دوائر</button>
+        <button type="button" class="dot-pill" data-val="rounded" data-i18n="s_rounded">ناعم</button>
+        <button type="button" class="dot-pill" data-val="classy" data-i18n="s_classy">عصري</button>
+      </div>
+    </div>
+
+    <!-- Export Actions -->
+    <div class="ext-actions">
+      <button type="button" id="extPngBtn" class="ext-btn primary">PNG</button>
+      <button type="button" id="extSvgBtn" class="ext-btn secondary">SVG</button>
+      <button type="button" id="extCopyBtn" class="ext-btn secondary" data-i18n="copy_btn">نسخ</button>
+    </div>
+
+    <div class="ext-footer">
+      <span id="extToast" class="ext-toast"></span>
+      <a href="https://amk500.github.io/Create_a-QR_code/" target="_blank" rel="noopener noreferrer" class="full-studio-link" data-i18n="open_full">
+        فتح الاستوديو الكامل (PDF & شعار) ↗
+      </a>
+    </div>
+  </div>
+
+  <script src="vendor/qr-code-styling.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
