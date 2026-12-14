@@ -1,10 +1,25 @@
-<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M3.25 3.25H10.8333V10.8333H3.25V3.25Z" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M15.1665 3.25H22.7498V10.8333H15.1665V3.25Z" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M15.1665 15.166H22.7498V22.7493H15.1665V15.166Z" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M3.25 15.166H10.8333V22.7493H3.25V15.166Z" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M7 19V19.01" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M19 7V7.01" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M7 7V7.01" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M19 19V19.01" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="6" dy="10" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <g filter="url(#dropShadow)" fill="#FFFFFF">
+    <!-- Top-Left Finder -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M104 74H202C218.569 74 232 87.4315 232 104V202C232 218.569 218.569 232 202 232H104C87.4315 232 74 218.569 74 202V104C74 87.4315 87.4315 74 104 74ZM126 126V180H180V126H126Z"/>
+    <!-- Top-Right Finder -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M310 74H408C424.569 74 438 87.4315 438 104V202C438 218.569 424.569 232 408 232H310C293.431 232 280 218.569 280 202V104C280 87.4315 293.431 74 310 74ZM332 126V180H386V126H332Z"/>
+    <!-- Bottom-Left Finder -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M104 280H202C218.569 280 232 293.431 232 310V408C232 424.569 218.569 438 202 438H104C87.4315 438 74 424.569 74 408V310C74 293.431 87.4315 280 104 280ZM126 332V386H180V332H126Z"/>
+    <!-- Bottom-Right 4 Circles -->
+    <circle cx="310" cy="310" r="30"/>
+    <circle cx="408" cy="310" r="30"/>
+    <circle cx="310" cy="408" r="30"/>
+    <circle cx="408" cy="408" r="30"/>
+  </g>
 </svg>

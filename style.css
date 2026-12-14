@@ -169,18 +169,21 @@ body {
 .brand-icon {
     width: 42px;
     height: 42px;
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    border-radius: var(--radius-md);
+    background: transparent;
+    border-radius: 22%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    overflow: hidden;
     box-shadow: 0 4px 15px var(--primary-glow);
     flex-shrink: 0;
 }
-.brand-icon svg {
-    width: 24px;
-    height: 24px;
+.brand-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 22%;
 }
 
 .brand-text {
@@ -1339,18 +1342,21 @@ input:checked + .slider {
 .modal-badge-icon {
     width: 44px;
     height: 44px;
-    border-radius: var(--radius-md);
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    color: #ffffff;
+    border-radius: 22%;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     flex-shrink: 0;
     box-shadow: 0 4px 14px var(--primary-glow);
 }
-.modal-badge-icon svg {
-    width: 22px;
-    height: 22px;
+.modal-badge-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 22%;
 }
 
 .modal-title {
