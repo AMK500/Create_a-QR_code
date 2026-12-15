@@ -13,22 +13,16 @@
   "categories": ["utilities", "productivity", "design"],
   "icons": [
     {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
+      "src": "./icons/icon.png",
+      "sizes": "192x192 512x512 1024x1024",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./Frame.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./icons/icon.png",
+      "sizes": "192x192 512x512 1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
@@ -36,7 +30,7 @@
       "name": "New QR Code",
       "short_name": "New QR",
       "url": "./index.html",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/icon.png", "sizes": "192x192 512x512" }]
     }
   ]
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qr-studio-v2';
+const CACHE_NAME = 'qr-studio-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
   './app.js',
   './manifest.json',
   './Frame.svg',
+  './icons/icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './vendor/qr-code-styling.js',
